@@ -1,36 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lantern Digital · Portal leads
 
-## Getting Started
+A small read-only Next.js app for Lantern Digital. It shows Excellent Publicity's **Inbound · Portal** leads from the CRM: a searchable, sortable table and a detail page per lead with its interaction log. No contact details or other people's names are ever received (the CRM's API leaves them out).
 
-First, run the development server:
+## How it works
+
+- Every CRM call happens on the server (`src/lib/crm.ts`), using `LANTERN_AUTH_KEY` as a bearer token against `CRM_API_URL/api/external/lantern/*`. The key never reaches the browser.
+- Sign-in is one shared password (`APP_PASSWORD`). A correct password sets a signed, httpOnly cookie for 12 hours (`src/lib/session.ts`); `src/proxy.ts` sends anyone without it to `/login`.
+- The table's state (search, status, created dates, sort, page, page size) lives in the URL, so links and Back keep the view. Dates are India days.
+
+## Setup
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.local   # fill in the four values
+npm install
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Variable | |
+|---|---|
+| `CRM_API_URL` | CRM base URL, no trailing slash |
+| `LANTERN_AUTH_KEY` | Same value as the CRM's `LANTERN_AUTH_KEY` |
+| `APP_PASSWORD` | The shared sign-in password |
+| `SESSION_SECRET` | ≥32 chars (`openssl rand -hex 32`); changing it signs everyone out |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+API contract: `docs/lantern-leads-api.md` in the CRM repo.
