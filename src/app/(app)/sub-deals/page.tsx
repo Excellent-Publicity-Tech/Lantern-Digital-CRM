@@ -9,6 +9,7 @@ import {
 } from "@/lib/listQuery";
 import { SubDealsTable } from "@/components/sub-deals/SubDealsTable";
 import { ListSkeleton } from "@/components/table/ListPagination";
+import { CrmUnavailable } from "@/components/layout/CrmUnavailable";
 
 export default function SubDealsPage({ searchParams }: PageProps<"/sub-deals">) {
   return (
@@ -27,5 +28,6 @@ async function SubDealsData({ searchParams }: Pick<PageProps<"/sub-deals">, "sea
   } catch (err) {
     error = err instanceof CrmError ? err.message : "Something went wrong. Try again in a moment.";
   }
-  return <SubDealsTable data={data} error={error} query={query} />;
+  if (error || !data) return <CrmUnavailable message={error ?? undefined} className="bg-surface-sunken" />;
+  return <SubDealsTable data={data} query={query} />;
 }

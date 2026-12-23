@@ -3,6 +3,7 @@ import { CrmError, listDeals, type DealPage } from "@/lib/crm";
 import { DEAL_SORTS, parseListQuery, toCrmParams } from "@/lib/listQuery";
 import { DealsTable } from "@/components/deals/DealsTable";
 import { ListSkeleton } from "@/components/table/ListPagination";
+import { CrmUnavailable } from "@/components/layout/CrmUnavailable";
 
 export default function DealsPage({ searchParams }: PageProps<"/deals">) {
   return (
@@ -21,5 +22,6 @@ async function DealsData({ searchParams }: Pick<PageProps<"/deals">, "searchPara
   } catch (err) {
     error = err instanceof CrmError ? err.message : "Something went wrong. Try again in a moment.";
   }
-  return <DealsTable data={data} error={error} query={query} />;
+  if (error || !data) return <CrmUnavailable message={error ?? undefined} className="bg-surface-sunken" />;
+  return <DealsTable data={data} query={query} />;
 }

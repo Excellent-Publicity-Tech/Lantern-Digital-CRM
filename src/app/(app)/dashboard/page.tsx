@@ -3,6 +3,7 @@ import { io } from "next/cache";
 import { Dashboard } from "@/components/dashboard/Dashboard";
 import { PeriodFilter } from "@/components/dashboard/PeriodFilter";
 import { Skeleton } from "@/components/ui/skeleton";
+import { CrmUnavailable } from "@/components/layout/CrmUnavailable";
 import { CrmError, getDashboard, type Dashboard as DashboardData } from "@/lib/crm";
 import { parsePeriod, periodDays, type Period } from "@/lib/period";
 
@@ -43,7 +44,7 @@ async function DashboardData({ searchParams }: Pick<PageProps<"/dashboard">, "se
   }
 
   return (
-    <div className="space-y-4 p-4">
+    <div className="flex min-h-full flex-col gap-4 p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm text-muted-foreground">Portal leads, the deals they became and their sub-deals.</p>
         <PeriodFilter period={period} />
@@ -51,7 +52,7 @@ async function DashboardData({ searchParams }: Pick<PageProps<"/dashboard">, "se
       {data ? (
         <Dashboard data={data} period={period} />
       ) : (
-        <div className="rounded-xl border bg-card p-8 text-center text-sm text-muted-foreground">{error}</div>
+        <CrmUnavailable message={error ?? undefined} />
       )}
     </div>
   );

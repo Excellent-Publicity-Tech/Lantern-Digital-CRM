@@ -52,11 +52,9 @@ const MIN_WIDTH = WIDTHS.reduce((a, b) => a + b, 0) + 32;
 // the server component refetches, and the old rows stay (dimmed) until the new ones land.
 export function LeadsTable({
   data,
-  error,
   query,
 }: {
   data: LeadPage | null;
-  error: string | null;
   query: ListQuery<LeadSort>;
 }) {
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -160,13 +158,7 @@ export function LeadsTable({
             </TableRow>
           </TableHeader>
           <TableBody>
-            {error ? (
-              <TableRow className="hover:bg-transparent">
-                <TableCell colSpan={WIDTHS.length} className="h-32 text-center whitespace-normal text-muted-foreground">
-                  {error}
-                </TableCell>
-              </TableRow>
-            ) : !data || data.items.length === 0 ? (
+            {!data || data.items.length === 0 ? (
               <TableRow className="hover:bg-transparent">
                 <TableCell colSpan={WIDTHS.length} className="h-32 text-center text-muted-foreground">
                   {isFiltered ? (

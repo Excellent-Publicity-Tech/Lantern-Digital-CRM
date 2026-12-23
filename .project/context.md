@@ -6,6 +6,7 @@ Read-only Next.js 16 (App Router, Cache Components) portal that shows Excellent 
 - All data comes from the CRM's external API `/api/external/lantern/*` (spec: `lantern-leads-api.md`).
 - `src/lib/crm.ts` is the only client: server-only, sends `Authorization: Bearer LANTERN_AUTH_KEY` to `CRM_API_URL`, unwraps `{ data }`, maps errors to `CrmError` messages.
 - Server page components fetch, client components render. The key never reaches the browser.
+- CRM failures: pages catch `CrmError` and render `CrmUnavailable` (message + Refresh = `router.refresh()`). Anything uncaught hits `src/app/(app)/error.tsx` (same screen, shell kept); `src/app/global-error.tsx` is the root fallback.
 - Login and session: `src/app/login`, `src/lib/session.ts`, enforced by `src/proxy.ts`.
 
 ## Routes (`src/app/(app)/`)
