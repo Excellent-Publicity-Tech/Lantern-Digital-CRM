@@ -1,6 +1,6 @@
 # Lantern Digital · Portal leads
 
-A small read-only Next.js app for Lantern Digital. It shows Excellent Publicity's **Inbound · Portal** leads from the CRM: a searchable, sortable table and a detail page per lead with its interaction log. No contact details or other people's names are ever received (the CRM's API leaves them out).
+A small read-only Next.js app for Lantern Digital. It shows Excellent Publicity's **Inbound · Portal** leads from the CRM: a searchable, sortable table and a detail page per lead with its interaction log. Only the client contact's name is received: no email, mobile or other contact details (the CRM's API leaves them out). Budgets and estimated profit appear only on the Pipeline page.
 
 ## How it works
 

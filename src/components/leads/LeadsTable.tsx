@@ -10,6 +10,7 @@ import {
   Radio,
   Search,
   SlidersHorizontal,
+  UserRound,
   Users,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -44,7 +45,7 @@ const SORTABLE_COLUMNS: SortableColumn<LeadSort>[] = [
 ];
 
 // Fixed widths + table-fixed, the CRM's rule: every long cell goes through <Truncate>.
-const WIDTHS = [90, 240, 200, 130, 150, 128];
+const WIDTHS = [90, 220, 180, 200, 130, 150, 128];
 const MIN_WIDTH = WIDTHS.reduce((a, b) => a + b, 0) + 32;
 
 // The CRM's Leads list, read-only. The URL is the state: each control replaces it,
@@ -142,6 +143,9 @@ export function LeadsTable({
                 <SortableHeader icon={Building2} label="Company" />
               </TableHead>
               <TableHead>
+                <SortableHeader icon={UserRound} label="Contact person" />
+              </TableHead>
+              <TableHead>
                 <SortableHeader icon={Users} label="Sales persons" />
               </TableHead>
               <TableHead aria-sort={ariaSort(query, "status")}>
@@ -193,6 +197,9 @@ export function LeadsTable({
                     </TableCell>
                     <TableCell className="py-3">
                       <Truncate className="font-medium">{lead.companyName}</Truncate>
+                    </TableCell>
+                    <TableCell className="py-3">
+                      <Truncate>{lead.contactName ?? "—"}</Truncate>
                     </TableCell>
                     <TableCell className="py-3">
                       {names.length ? (

@@ -3,7 +3,7 @@
 import { Suspense } from "react";
 import { usePathname } from "next/navigation";
 import { SidebarTrigger } from "@/components/ui/sidebar";
-import { activeNavItem } from "./nav";
+import { pageTitle } from "./nav";
 import { ThemeToggle } from "./ThemeToggle";
 
 // Thin top bar, the CRM's: collapse trigger + current page name, theme on the right.
@@ -24,5 +24,5 @@ export function Header() {
 
 function PageTitle() {
   const pathname = usePathname();
-  return <span className="text-lg font-semibold">{activeNavItem(pathname)?.title ?? "Lantern Digital"}</span>;
+  return <span className="text-lg font-semibold">{pageTitle(pathname) ?? "Lantern Digital"}</span>;
 }

@@ -24,6 +24,9 @@ export const SUBDEAL_STAGES = [
   { value: "rejected", label: "Rejected" },
 ] as const;
 
+// The open stages: the pipeline endpoint accepts only these.
+export const PIPELINE_STAGES = SUBDEAL_STAGES.slice(0, 4);
+
 export const PAGE_SIZES = [20, 50, 100] as const;
 const DEFAULT_LIMIT = 20;
 
@@ -113,3 +116,5 @@ export const DEAL_SORTS = ["createdAt", "dealId"] as const;
 export type DealSort = (typeof DEAL_SORTS)[number];
 export const SUBDEAL_SORTS = ["createdAt", "salesStage", "status"] as const;
 export type SubDealSort = (typeof SUBDEAL_SORTS)[number];
+export const PIPELINE_SORTS = ["createdAt", "budget", "salesStage"] as const;
+export type PipelineSort = (typeof PIPELINE_SORTS)[number];

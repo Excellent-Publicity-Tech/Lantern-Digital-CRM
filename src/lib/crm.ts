@@ -7,6 +7,8 @@ export type SalesPerson = { name: string };
 export type LeadRow = {
   leadId: number | null;
   companyName: string;
+  // The client's contact person: the name only.
+  contactName: string | null;
   salesPersons: SalesPerson[];
   status: string;
   statusLabel: string;
@@ -59,10 +61,33 @@ export type DealDetail = DealRow & {
   interactions: Interaction[];
 };
 
+export type PipelineStage = "subdeal_assign" | "proposal_share" | "revised_proposal_share" | "negotiation";
+
+// An open sub-deal with its budget and estimated profit (budget × marginPercent).
+export type PipelineItem = SubDealListRow & { budget: number | null; estimatedProfit: number };
+
+export type PipelineStageRow = {
+  stage: PipelineStage;
+  label: string;
+  openSubDeals: number;
+  budget: number;
+  estimatedProfit: number;
+};
+
+export type PipelineSummary = {
+  marginPercent: number;
+  openSubDeals: number;
+  budget: number;
+  estimatedProfit: number;
+  byStage: PipelineStageRow[];
+};
+
 export type Page<T> = { items: T[]; total: number; page: number; limit: number };
 export type LeadPage = Page<LeadRow>;
 export type DealPage = Page<DealRow>;
 export type SubDealPage = Page<SubDealListRow>;
+// `summary` covers every row matching the filters, not just this page.
+export type PipelinePage = Page<PipelineItem> & { summary: PipelineSummary };
 
 type Count<K extends string> = { [P in K]: string } & { label: string; count: number };
 
@@ -84,6 +109,7 @@ export type Dashboard = {
   subDealsByStage: Count<"stage">[];
   subDealsByService: { service: string; count: number }[];
   interactionsByType: Count<"type">[];
+  pipeline: PipelineSummary;
   salesPeople: { name: string; leads: number; converted: number }[];
 };
 
@@ -146,6 +172,10 @@ export function getDeal(dealId: string) {
 
 export function listSubDeals(params: URLSearchParams) {
   return crmGet<SubDealPage>("/sub-deals", params);
+}
+
+export function listPipeline(params: URLSearchParams) {
+  return crmGet<PipelinePage>("/pipeline", params);
 }
 
 export function getDashboard(params: URLSearchParams) {
