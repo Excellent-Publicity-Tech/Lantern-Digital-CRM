@@ -86,15 +86,19 @@ export function Dashboard({ data, period }: { data: DashboardData; period: Perio
       href: list("/sub-deals"),
       info: "Sub-deals (one per service) raised in the period on deals from portal leads.",
     },
-    {
+  ];
+  // Older CRM builds don't send `pipeline`: skip the tile rather than crash.
+  const pipeline = data.pipeline as DashboardData["pipeline"] | undefined;
+  if (pipeline) {
+    tiles.push({
       icon: IndianRupee,
       label: "Pipeline · Estimated profit",
-      value: formatInr(data.pipeline.estimatedProfit),
-      hint: `${count.format(data.pipeline.openSubDeals)} open sub-deals · ${formatInr(data.pipeline.budget)} budget`,
+      value: formatInr(pipeline.estimatedProfit),
+      hint: `${count.format(pipeline.openSubDeals)} open sub-deals · ${formatInr(pipeline.budget)} budget`,
       href: list("/pipeline"),
-      info: `Open sub-deals (not closed or rejected) raised in the period on deals from portal leads, estimated at ${data.pipeline.marginPercent}% of each sub-deal's budget. An estimate, not booked revenue.`,
-    },
-  ];
+      info: `Open sub-deals (not closed or rejected) raised in the period on deals from portal leads, estimated at ${pipeline.marginPercent}% of each sub-deal's budget. An estimate, not booked revenue.`,
+    });
+  }
 
   const toCategory = <K extends string>(rows: ({ [P in K]: string } & { label: string; count: number })[], key: K) =>
     rows.map((r) => ({ key: r[key], label: r.label, count: r.count }));

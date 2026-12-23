@@ -54,13 +54,11 @@ const count = new Intl.NumberFormat("en-IN");
 export function PipelineTable({
   data,
   stages,
-  error,
   query,
 }: {
   data: PipelinePage | null;
   // Per-stage totals that ignore the stage filter.
   stages: PipelineStageRow[];
-  error: string | null;
   query: ListQuery<PipelineSort>;
 }) {
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -170,13 +168,7 @@ export function PipelineTable({
             </TableRow>
           </TableHeader>
           <TableBody>
-            {error ? (
-              <TableRow className="hover:bg-transparent">
-                <TableCell colSpan={WIDTHS.length} className="h-32 text-center whitespace-normal text-muted-foreground">
-                  {error}
-                </TableCell>
-              </TableRow>
-            ) : !data || data.items.length === 0 ? (
+            {!data || data.items.length === 0 ? (
               <TableRow className="hover:bg-transparent">
                 <TableCell colSpan={WIDTHS.length} className="h-32 text-center text-muted-foreground">
                   {isFiltered ? (

@@ -150,7 +150,8 @@ async function crmGet<T>(path: string, params?: URLSearchParams): Promise<T> {
             : "The CRM returned an error. Try again in a moment.";
     throw new CrmError(res.status, message);
   }
-  const body = (await res.json()) as { data: T };
+  const body = (await res.json().catch(() => null)) as { data?: T } | null;
+  if (!body || body.data == null) throw new CrmError(502, "The CRM sent a response this app couldn't read. Try again in a moment.");
   return body.data;
 }
 

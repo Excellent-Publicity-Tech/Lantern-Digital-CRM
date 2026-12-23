@@ -36,11 +36,9 @@ const MIN_WIDTH = WIDTHS.reduce((a, b) => a + b, 0) + 32;
 // The CRM's Deals list, read-only: deals converted from portal leads.
 export function DealsTable({
   data,
-  error,
   query,
 }: {
   data: DealPage | null;
-  error: string | null;
   query: ListQuery<DealSort>;
 }) {
   const { navigate, isPending, search, setSearch } = useListNavigation("/deals", query, DEAL_SORTS[0]);
@@ -124,13 +122,7 @@ export function DealsTable({
             </TableRow>
           </TableHeader>
           <TableBody>
-            {error ? (
-              <TableRow className="hover:bg-transparent">
-                <TableCell colSpan={WIDTHS.length} className="h-32 text-center whitespace-normal text-muted-foreground">
-                  {error}
-                </TableCell>
-              </TableRow>
-            ) : !data || data.items.length === 0 ? (
+            {!data || data.items.length === 0 ? (
               <TableRow className="hover:bg-transparent">
                 <TableCell colSpan={WIDTHS.length} className="h-32 text-center text-muted-foreground">
                   {isFiltered ? (

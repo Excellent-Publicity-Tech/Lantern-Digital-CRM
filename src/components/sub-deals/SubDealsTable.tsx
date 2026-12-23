@@ -57,11 +57,9 @@ const MIN_WIDTH = WIDTHS.reduce((a, b) => a + b, 0) + 32;
 // cell is the way in.
 export function SubDealsTable({
   data,
-  error,
   query,
 }: {
   data: SubDealPage | null;
-  error: string | null;
   query: ListQuery<SubDealSort>;
 }) {
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -155,13 +153,7 @@ export function SubDealsTable({
             </TableRow>
           </TableHeader>
           <TableBody>
-            {error ? (
-              <TableRow className="hover:bg-transparent">
-                <TableCell colSpan={WIDTHS.length} className="h-32 text-center whitespace-normal text-muted-foreground">
-                  {error}
-                </TableCell>
-              </TableRow>
-            ) : !data || data.items.length === 0 ? (
+            {!data || data.items.length === 0 ? (
               <TableRow className="hover:bg-transparent">
                 <TableCell colSpan={WIDTHS.length} className="h-32 text-center text-muted-foreground">
                   {isFiltered ? (

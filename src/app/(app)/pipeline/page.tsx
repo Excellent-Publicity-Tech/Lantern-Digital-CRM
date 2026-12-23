@@ -3,6 +3,7 @@ import { CrmError, listPipeline, type PipelinePage, type PipelineStageRow } from
 import { PIPELINE_SORTS, PIPELINE_STAGES, parseListQuery, toCrmParams } from "@/lib/listQuery";
 import { PipelineTable } from "@/components/pipeline/PipelineTable";
 import { ListSkeleton } from "@/components/table/ListPagination";
+import { CrmUnavailable } from "@/components/layout/CrmUnavailable";
 
 export default function PipelinePageRoute({ searchParams }: PageProps<"/pipeline">) {
   return (
@@ -26,5 +27,6 @@ async function PipelineData({ searchParams }: Pick<PageProps<"/pipeline">, "sear
   } catch (err) {
     error = err instanceof CrmError ? err.message : "Something went wrong. Try again in a moment.";
   }
-  return <PipelineTable data={data} stages={stages} error={error} query={query} />;
+  if (error || !data) return <CrmUnavailable message={error ?? undefined} className="bg-surface-sunken" />;
+  return <PipelineTable data={data} stages={stages} query={query} />;
 }

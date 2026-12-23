@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { CrmError, getLead, type LeadDetail as Lead } from "@/lib/crm";
 import { LeadDetail } from "@/components/leads/LeadDetail";
 import { DetailMessage, DetailSkeleton } from "@/components/detail/DetailHeader";
+import { CrmUnavailable } from "@/components/layout/CrmUnavailable";
 
 export default function LeadPage({ params }: PageProps<"/leads/[id]">) {
   return (
@@ -23,9 +24,7 @@ async function LeadContent({ params }: Pick<PageProps<"/leads/[id]">, "params">)
     if (err instanceof CrmError && err.status === 404) notFound();
     return (
       <DetailMessage fallbackHref="/leads">
-        <p className="text-sm text-muted-foreground">
-          {err instanceof CrmError ? err.message : "Something went wrong. Try again in a moment."}
-        </p>
+        <CrmUnavailable message={err instanceof CrmError ? err.message : undefined} className="p-0" />
       </DetailMessage>
     );
   }
