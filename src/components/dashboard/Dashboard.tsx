@@ -6,6 +6,7 @@ import {
   BarChart3,
   CircleDot,
   Handshake,
+  IndianRupee,
   Layers,
   Orbit,
   PieChart,
@@ -22,12 +23,13 @@ import {
 } from "@/components/dashboard/charts";
 import { DashboardCard, EmptyChart, Tile } from "@/components/dashboard/DashboardCard";
 import type { Dashboard as DashboardData } from "@/lib/crm";
+import { formatInr } from "@/lib/format";
 import { periodDays, periodLabel, type Period } from "@/lib/period";
 
 const count = new Intl.NumberFormat("en-IN");
 
 // Lantern's overview: counts over portal leads, the deals they became and those
-// deals' sub-deals, for one period. Read-only and money-free, like the API.
+// deals' sub-deals, for one period, plus the open pipeline's estimated profit.
 export function Dashboard({ data, period }: { data: DashboardData; period: Period }) {
   const router = useRouter();
   const label = periodLabel(period);
@@ -84,6 +86,14 @@ export function Dashboard({ data, period }: { data: DashboardData; period: Perio
       href: list("/sub-deals"),
       info: "Sub-deals (one per service) raised in the period on deals from portal leads.",
     },
+    {
+      icon: IndianRupee,
+      label: "Pipeline · Estimated profit",
+      value: formatInr(data.pipeline.estimatedProfit),
+      hint: `${count.format(data.pipeline.openSubDeals)} open sub-deals · ${formatInr(data.pipeline.budget)} budget`,
+      href: list("/pipeline"),
+      info: `Open sub-deals (not closed or rejected) raised in the period on deals from portal leads, estimated at ${data.pipeline.marginPercent}% of each sub-deal's budget. An estimate, not booked revenue.`,
+    },
   ];
 
   const toCategory = <K extends string>(rows: ({ [P in K]: string } & { label: string; count: number })[], key: K) =>
@@ -94,7 +104,7 @@ export function Dashboard({ data, period }: { data: DashboardData; period: Perio
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {tiles.map((tile, i) => (
           <Tile key={tile.label} index={i} {...tile} />
         ))}

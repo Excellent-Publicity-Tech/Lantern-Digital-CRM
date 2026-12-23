@@ -28,6 +28,7 @@ export function LeadDetail({ lead }: { lead: Lead }) {
             <Fact label="Company">
               <Truncate>{lead.companyName}</Truncate>
             </Fact>
+            <Fact label="Contact person">{lead.contactName ? <Truncate>{lead.contactName}</Truncate> : EMPTY_VALUE}</Fact>
             <Fact label="Status">{lead.statusLabel}</Fact>
             <Fact label="Source">{lead.source ?? EMPTY_VALUE}</Fact>
             <Fact label="Services">{services ? <Truncate>{services}</Truncate> : EMPTY_VALUE}</Fact>
